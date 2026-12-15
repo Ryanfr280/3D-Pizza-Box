@@ -1,0 +1,116 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: "Roboto Slab", sans-serif;
+    background-color: black;
+    user-select: none;
+}
+
+header {
+    height: 100vh;
+    color: #eee;
+    opacity: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header h1 {
+    font-size: 100px;
+    margin: 0;
+}
+
+header .sub-heading {
+    font-size: 40px;
+    margin: 0;
+}
+
+:root {
+    --box-width: 400px;
+    --box-depth: 400px;
+    --box-height: 50px;
+    /*--translateZ: 150px;*/
+    /* half the value of box-width*/
+}
+
+.box-container {
+    perspective: 1000px;
+}
+
+.box-container .box {
+    width: var(--box-width);
+    height: var(--box-height);
+    transform-style: preserve-3d;
+}
+
+.box-container .box-face {
+    width: var(--box-width);
+    height: var(--box-height);
+    font-size: 30px;
+    position: absolute;
+    color: black;
+    background-color: #d5b07c;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #b8925e;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+}
+
+.box-container .front {
+    transform: translateZ(calc(var(--box-depth) / 2));
+    /*closer or furthur to viewer*/
+    width: var(--box-width);
+    height: var(--box-height);
+    background-image: url("Side.png");
+}
+
+.box-container .back {
+    transform: rotateY(180deg) translateZ(calc(var(--box-depth) / 2));
+    width: var(--box-width);
+    height: var(--box-height);
+    background-image: url("Side.png");
+}
+
+.box-container .left {
+    transform: rotateY(-90deg) translateZ(calc(var(--box-depth) / 2));
+    width: var(--box-depth);
+    height: var(--box-height);
+    background-image: url("Side.png");
+}
+
+.box-container .right {
+    transform: rotateY(90deg) translateZ(calc(var(--box-depth) / 2));
+    width: var(--box-depth);
+    height: var(--box-height);
+    background-image: url("Side.png");
+  /*background-size: 118% 118%;
+    background-position: center 30%;
+    background-repeat: no-repeat;*/
+}
+
+.box-container .top {
+    transform: rotateX(90deg) translateZ(calc(var(--box-height) / 2));
+    width: var(--box-width);
+    height: var(--box-depth);
+    background-image: url("Top.png");
+    background-size: 118% 118%;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+}
+
+.box-container .bottom {
+    transform: rotateX(-90deg) translateZ(calc(var(--box-height) / 2));
+    width: var(--box-width);
+    height: var(--box-depth);
+    background-image: url("Bottom.png");
+}
